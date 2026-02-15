@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameCalculator.Pages.LogPg"
+             FlowDirection="RightToLeft"
+             NavigationPage.HasNavigationBar="True"
+             Title="سجل اللعب"
+             BackgroundColor="Black">
+    <ScrollView>
+        
+   
+    <VerticalStackLayout >
+
+        <CollectionView x:Name="lsShowUI" SelectionMode="None">
+            <CollectionView.HeaderTemplate>
+                <DataTemplate>
+                    <Border Padding="1" BackgroundColor="#222" >
+                        <Grid ColumnSpacing="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="110"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="50"/>
+                            </Grid.RowDefinitions>
+                            <Label  Grid.Column="0"  Text="نوع اللعبة"  Padding="3"   FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                            <Label   Grid.Column="1"  Text="بين"   FontSize="16" FontAttributes="Bold"  HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                            <Label  Grid.Column="2"  Text="الفائز" TextColor="Orange"   FontSize="16" FontAttributes="Bold"  HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                            <Label  Grid.Column="3"  Text="التاريخ"  Margin="8,0,8,0"   FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        </Grid>
+
+                    </Border>
+                </DataTemplate>
+            </CollectionView.HeaderTemplate>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout>
+                        <Border Margin="0" Padding="0" Stroke="White" StrokeThickness="0.5" >
+
+                            <Grid Margin="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="110"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Label Grid.Column="0" Text="{Binding GameType}" Padding="0,8,0,8"  FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                <Label  Grid.Column="1"  Text="{Binding Between}"   Padding="0,8,0,8"   FontSize="16" FontAttributes="Bold"  HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                <Label  Grid.Column="2"  Text="{Binding Win}" TextColor="Orange"   Padding="0,8,0,8"   FontSize="16" FontAttributes="Bold"  HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                <Label  Grid.Column="03"  Text="{Binding History}"  Margin="8,0,8,0"   Padding="0,8,0,8"    FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+
+                            </Grid>
+                        </Border>
+                       
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+
+    </ScrollView>
+</ContentPage>

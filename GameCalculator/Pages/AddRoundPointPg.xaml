@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameCalculator.Pages.AddRoundPointPg"
+             FlowDirection="RightToLeft"
+             BackgroundColor="Black"
+                 NavigationPage.HasNavigationBar="False"
+             Title="AddRoundPointPg">
+    <VerticalStackLayout VerticalOptions="Center">
+
+        <Border
+  Padding="30,15"
+  Margin="10"
+  BackgroundColor="#333"
+  StrokeShape="RoundRectangle 10">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label
+          Text="ادخل نقاط كل من:"
+          FontAttributes="Bold"
+          TextColor="GreenYellow"
+          FontSize="16"/>
+
+                <!-- Player 1 -->
+                <Border
+          x:Name="frm1"
+          Padding="10"
+          BackgroundColor="Transparent"
+          Stroke="WhiteSmoke">
+
+                    <Grid ColumnDefinitions="90,*">
+                        <Label
+                  x:Name="lbl1"
+                  Grid.Column="0"
+                  FontAttributes="Bold"
+                  TextColor="White"
+                  FontSize="16"
+                  HorizontalTextAlignment="Center"
+                  VerticalTextAlignment="Center"/>
+
+                        <Entry
+                  x:Name="txt1"
+                  Grid.Column="1"
+                  Keyboard="Numeric"
+                            FlowDirection="LeftToRight"
+                  MaxLength="3"
+                  HorizontalTextAlignment="Center"
+                  PlaceholderColor="Gold"/>
+                    </Grid>
+                </Border>
+
+                <!-- Player 2 -->
+                <Border
+          x:Name="frm2"
+          Padding="10"
+          BackgroundColor="Transparent"
+          Stroke="WhiteSmoke">
+
+                    <Grid ColumnDefinitions="90,*">
+                        <Label
+                  x:Name="lbl2"
+                  Grid.Column="0"
+                  FontAttributes="Bold"
+                  TextColor="White"
+                  FontSize="16"
+                  HorizontalTextAlignment="Center"
+                  VerticalTextAlignment="Center"/>
+
+                        <Entry
+                  x:Name="txt2"
+                  Grid.Column="1"
+                  Keyboard="Numeric"
+                  MaxLength="3"
+                                    FlowDirection="LeftToRight"
+                  HorizontalTextAlignment="Center"
+                  PlaceholderColor="Gold"/>
+                    </Grid>
+                </Border>
+
+                <!-- Player 3 -->
+                <Border
+          x:Name="frm3"
+          IsVisible="False"
+          Padding="10"
+          BackgroundColor="Transparent"
+          Stroke="WhiteSmoke">
+
+                    <Grid ColumnDefinitions="90,*">
+                        <Label
+                  x:Name="lbl3"
+                  Grid.Column="0"
+                  FontAttributes="Bold"
+                  TextColor="White"
+                  FontSize="16"
+                  HorizontalTextAlignment="Center"
+                  VerticalTextAlignment="Center"/>
+
+                        <Entry
+                  x:Name="txt3"
+                  Grid.Column="1"
+                  Keyboard="Numeric"
+                  MaxLength="3"
+                                    FlowDirection="LeftToRight"
+                  HorizontalTextAlignment="Center"
+                  PlaceholderColor="Gold"/>
+                    </Grid>
+                </Border>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0"
+BackgroundColor="Orange">
+
+                        <Button x:Name="btnAdd"
+Text="اضافة"
+BackgroundColor="Transparent"
+Clicked="btnAdd_Clicked"
+/>
+                    </Border>
+
+                    <Border    Grid.Column="1"      Stroke="#999"
+BackgroundColor="Transparent">
+
+                        <Button x:Name="btnCancel"
+        TextColor="White"
+Text="الغاء"
+BackgroundColor="Transparent"
+Clicked="btnCancel_Clicked"
+/>
+                    </Border>
+                </Grid>
+
+                <Label
+          x:Name="lblInfo"
+          IsVisible="False"
+          Text="ملاحظة الفائز يعطى له قيمة صفر فقط"
+          FontAttributes="Bold"
+          TextColor="OrangeRed"
+          HorizontalTextAlignment="Center"
+          FontSize="16"
+          Margin="0,20,0,0"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+
+
+</ContentPage>

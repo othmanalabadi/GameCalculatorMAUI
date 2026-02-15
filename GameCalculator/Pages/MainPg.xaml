@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameCalculator.Pages.MainPg"
+             FlowDirection="RightToLeft"
+                 NavigationPage.HasNavigationBar="False"
+             BackgroundColor="Black"
+             Title="MainPg">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+
+        <HorizontalStackLayout Grid.Row="0">
+            <Border Stroke="Orange" StrokeShape="Ellipse" Margin="15">
+                <Button x:Name="btnInfo" Clicked="btnInfo_Clicked" Text="❕" WidthRequest="30" HeightRequest="30" BackgroundColor="Transparent" FontAttributes="Bold" FontSize="15" />
+            </Border>
+        </HorizontalStackLayout>
+        <VerticalStackLayout  Grid.Row="1"
+            VerticalOptions="Center"
+            Padding="15"
+            BackgroundColor="Black">
+
+            <Border Padding="30" BackgroundColor="#303030"   StrokeShape="RoundRectangle 15">
+                <VerticalStackLayout >
+
+                    <!-- اختيار اللعبة -->
+                    <Label
+        Text="اختر اللعبة:"
+        TextColor="Orange"
+        FontSize="16"
+        FontAttributes="Bold" />
+
+                    <HorizontalStackLayout Spacing="30">
+                        <RadioButton
+            x:Name="rdoType1"
+            IsChecked="True"
+            GroupName="A"
+            Value="1"
+            Content="ورق"
+                       
+            TextColor="WhiteSmoke" />
+
+                        <RadioButton
+            x:Name="rdoType2"
+            GroupName="A"
+            Value="2"
+            Content="دمنة"
+            TextColor="WhiteSmoke" />
+                    </HorizontalStackLayout>
+                    <BoxView HeightRequest="1" BackgroundColor="Orange" Margin="0,0,0,3"/>
+                    <!-- عدد اللاعبين -->
+                    <Label
+        Text="عدد اللاعبين:"
+        TextColor="Orange"
+        FontSize="16"
+        FontAttributes="Bold" />
+
+                    <HorizontalStackLayout Spacing="30">
+                        <RadioButton
+            x:Name="rdoPlayer2"
+            IsChecked="True"
+            CheckedChanged="rdoPlayer2_CheckedChanged"
+            GroupName="B"
+            Value="2"
+            Content="لاعبين"
+            TextColor="WhiteSmoke" />
+
+                        <RadioButton
+            x:Name="rdoPlayer3"
+            CheckedChanged="rdoPlayer3_CheckedChanged"
+            GroupName="B"
+            Value="3"
+            Content="ثلاثة"
+            TextColor="WhiteSmoke" />
+                    </HorizontalStackLayout>
+                    <BoxView HeightRequest="1" BackgroundColor="Orange"  Margin="0,0,0,8"/>
+                    <!-- أسماء اللاعبين -->
+                    <Label
+        Text="ادخل أسماء اللاعبين:"
+        TextColor="Orange"
+        FontSize="16"
+                    Margin="0,0,0,8"
+        FontAttributes="Bold" />
+
+                    <VerticalStackLayout Spacing="5">
+                        <Border Stroke="WhiteSmoke">
+                            <Entry
+x:Name="txtPlayerOneName"
+Placeholder="اسم اللاعب الأول"
+TextColor="White"
+            FontSize="16"
+            FontAttributes="Bold"
+            HorizontalTextAlignment="Center"
+                          
+PlaceholderColor="Gray"
+BackgroundColor="#333" />
+                        </Border>
+
+                        <Border Stroke="WhiteSmoke">
+                            <Entry
+       x:Name="txtPlayerTowName"
+       Placeholder="اسم اللاعب الثاني"
+       TextColor="White"
+                        FontSize="16"
+FontAttributes="Bold"
+HorizontalTextAlignment="Center"
+       PlaceholderColor="Gray"
+       BackgroundColor="#333" />
+                        </Border>
+
+                        <Border x:Name="borPlayerThree" Stroke="WhiteSmoke"   IsVisible="False">
+                            <Entry
+       x:Name="txtPlayerThreeName"
+     
+       Placeholder="اسم اللاعب الثالث"
+       TextColor="White"
+                        FontSize="16"
+FontAttributes="Bold"
+HorizontalTextAlignment="Center"
+       PlaceholderColor="Gray"
+       BackgroundColor="#333" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- زر البدء -->
+                    <Border
+        Stroke="Orange"
+        StrokeThickness="2"
+        StrokeShape="RoundRectangle 12"
+        Margin="0,10,0,0">
+
+                        <Button
+            x:Name="btnStartGame"
+            Clicked="btnStartGame_Clicked"
+            Text="ابدأ"
+            BackgroundColor="Orange"
+            TextColor="Black"
+            FontSize="16"
+            FontAttributes="Bold"
+            CornerRadius="12"
+/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+            <HorizontalStackLayout Margin="0,20" HorizontalOptions="Center">
+                <Border Stroke="#555"  StrokeShape="RoundRectangle 10">
+                    <Button x:Name="btnLog"   
+             Text="سجل اللعب 📖"
+             FontSize="16"
+             FontAttributes="Bold"
+             TextColor="#DDD"
+             BackgroundColor="Transparent"
+                 Clicked="btnLog_Clicked"/>
+                </Border>
+            </HorizontalStackLayout>
+
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

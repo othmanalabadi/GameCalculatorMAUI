@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameCalculator.Pages.ThreePlayersPg"
+             FlowDirection="RightToLeft"
+             BackgroundColor="Black"
+             NavigationPage.HasNavigationBar="False"
+             Title="ThreePlayersPg">
+    <Grid>
+
+        <Grid RowSpacing="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+
+            <!-- نتائج اللاعبين -->
+            <Border Grid.Row="0" Padding="10"
+                    BackgroundColor="#333"
+                    Stroke="Gold">
+                
+
+                <Grid RowSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="38"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="38"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="38"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="20"/>
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="0" Text="الاول:" FontAttributes="Bold"/>
+                    <Label Grid.Row="0" Grid.Column="1" x:Name="lblResult1" TextColor="GreenYellow" FontAttributes="Bold"/>
+
+                    <Label Grid.Row="0" Grid.Column="2" Text="الثاني:" FontAttributes="Bold"/>
+                    <Label Grid.Row="0" Grid.Column="3" x:Name="lblResult2" TextColor="GreenYellow" FontAttributes="Bold"/>
+
+                    <Label Grid.Row="0" Grid.Column="4" Text="الثالث:" FontAttributes="Bold"/>
+                    <Label Grid.Row="0" Grid.Column="5" x:Name="lblResult3" TextColor="GreenYellow" FontAttributes="Bold"/>
+
+                    <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                           Text="الفرق بين الاول والثاني:"
+                           FontAttributes="Bold"/>
+
+                    <Label Grid.Row="1" Grid.Column="3"
+                           x:Name="lblDifferent"
+                           Text="0"
+                           HorizontalTextAlignment="Start"
+                           TextColor="GreenYellow"
+                           FontAttributes="Bold"/>
+                </Grid>
+            </Border>
+
+            <!-- عداد الألعاب -->
+            <!-- Game bar -->
+            <Border Grid.Row="1" Padding="5"      VerticalOptions="Start" Margin="0,0,0,10"
+               BackgroundColor="Black"
+               Stroke="Red">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <VerticalStackLayout Grid.Column="0" Grid.Row="0"  VerticalOptions="CenterAndExpand">
+                        <Border Stroke="#555"  StrokeShape="RoundRectangle 10">
+                            <Button x:Name="btnLog"   
+                            Text="سجل اللعب 📖"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#DDD"
+                            BackgroundColor="Transparent"
+                            Clicked="btnLog_Clicked"/>
+                            </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout  Grid.Column="1" Grid.Row="0" Spacing="0"  >
+                            <Label x:Name="lblGameCounter"
+                            Text="0"
+                            FontSize="45"
+                            FontAttributes="Bold"
+                            TextColor="Red"
+                            HorizontalTextAlignment="Center"/>
+
+                            <Label Text="Games"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="Red"
+                            HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout  Grid.Column="2" Grid.Row="0"   VerticalOptions="CenterAndExpand">
+                            <Border  Stroke="#555"  StrokeShape="RoundRectangle 10">
+                            <Button 
+                            x:Name="btnCleanData"
+                            Text="لعب مرة اخرى"
+                            BackgroundColor="#111"
+                            TextColor="Orange"
+                            FontAttributes="Bold"
+                            Clicked="btnCleanData_Clicked"
+                            />
+                        </Border>
+
+
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- أسماء اللاعبين والمجاميع -->
+            <Border  Grid.Row="2" >
+                <VerticalStackLayout Spacing="0">
+
+                    <Border Padding="10" BackgroundColor="#444">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="30"/>
+                                <RowDefinition Height="25"/>
+                            </Grid.RowDefinitions>
+
+                            <Label x:Name="lblName1" Grid.Column="0" Text="-" HorizontalTextAlignment="Center" TextColor="Gold" FontAttributes="Bold" FontSize="16"/>
+                            <Label x:Name="lblName2" Grid.Column="1" Text="-" HorizontalTextAlignment="Center" TextColor="Gold" FontAttributes="Bold" FontSize="16"/>
+                            <Label x:Name="lblName3" Grid.Column="2" Text="-" HorizontalTextAlignment="Center" TextColor="Gold" FontAttributes="Bold" FontSize="16"/>
+
+                            <Label x:Name="lblSum1" Grid.Row="1" Grid.Column="0" Text="0" HorizontalTextAlignment="Center" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                            <Label x:Name="lblSum2" Grid.Row="1" Grid.Column="1" Text="0" HorizontalTextAlignment="Center" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                            <Label x:Name="lblSum3" Grid.Row="1" Grid.Column="2" Text="0" HorizontalTextAlignment="Center" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- القائمة -->
+                    <CollectionView x:Name="lsShowUI" SelectionChanged="lsShowUI_SelectionChanged" SelectionMode="Single">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Stroke="#555">
+                                    <Grid Padding="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label Grid.Column="0" Text="{Binding One}" HorizontalTextAlignment="Center" TextColor="Silver" FontAttributes="Bold" FontSize="16"/>
+                                        <Label Grid.Column="1" Text="{Binding Tow}" HorizontalTextAlignment="Center" TextColor="Silver" FontAttributes="Bold" FontSize="16"/>
+                                        <Label Grid.Column="2" Text="{Binding Three}" HorizontalTextAlignment="Center" TextColor="Silver" FontAttributes="Bold" FontSize="16"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+        <Border
+  HorizontalOptions="Start"
+  VerticalOptions="End"
+  Margin="20"
+  StrokeThickness="1"
+  StrokeShape="RoundRectangle 30"
+  BackgroundColor="Orange">
+
+            <Button
+      x:Name="btnAdd"
+      Text="+"
+      WidthRequest="60"
+      HeightRequest="60"
+      Padding="0"
+      FontSize="33"
+      FontAttributes="Bold"
+      TextColor="White"
+      BackgroundColor="Transparent"
+      Clicked="btnAdd_Clicked"/>
+        </Border>
+    </Grid>
+</ContentPage>
